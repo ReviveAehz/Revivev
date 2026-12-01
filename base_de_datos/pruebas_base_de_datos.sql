@@ -1,0 +1,7 @@
+-- =====================================================================
+--  Pruebas de las reglas de la base de datos.
+--  Cómo correrlas: SQL Editor (o psql) DESPUÉS de revive_base_de_datos.sql.
+--  Cada prueba intenta guardar algo y dice si la base lo aceptó o lo rechazó.
+--  Todo ocurre dentro de una transacción que se deshace al final (ROLLBACK):
+--  no queda ningún dato de prueba en la base.
+-- =====================================================================

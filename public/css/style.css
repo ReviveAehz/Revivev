@@ -1,0 +1,19 @@
+
+:root {
+    --rosa:        #FFE5E5;
+    --blanco:      #FFFFFF;
+    --azul-100:    #E3F2FD;
+    --azul-300:    #90CAF9;
+    --azul-500:    #2196F3;
+    --azul-900:    #0D47A1;
+    --negro:       #000000;
+  
+    --f-h1: "Linden Hill", Georgia, serif;
+    --f-h2: "Roboto Serif", Georgia, serif;
+    --f-h3: "Afacad", system-ui, sans-serif;
+    --f-h4: "Belanosima", system-ui, sans-serif;
+    --f-p:  "Actor", system-ui, sans-serif;
+  
+    --ancho: 1120px;
+    --radio: 18px;
+  }
