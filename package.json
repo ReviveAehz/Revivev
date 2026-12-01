@@ -1,0 +1,23 @@
+{
+  "name": "revive-web",
+  "version": "1.0.0",
+  "description": "Revive - Plataforma de donaciones a centros de ayuda con Node.js, Express y PostgreSQL (Supabase), desplegable en Render y Vercel",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "crear-usuario": "node scripts/crear_usuario.js",
+    "aprobar-centro": "node scripts/aprobar_centro.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "nodemailer": "^7.0.13",
+    "pg": "^8.13.1"
+  }
+}

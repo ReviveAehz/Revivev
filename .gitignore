@@ -1,0 +1,6 @@
+# Archivos que NO se suben al repositorio
+node_modules/
+.env
+*.log
+.DS_Store
+correos_enviados/
