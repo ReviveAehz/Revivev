@@ -14,6 +14,7 @@ var rutasArchivos = require('./rutas/archivos');
 var rutasDonante = require('./rutas/donante');
 var rutasCentro = require('./rutas/centro');
 var rutasCuenta = require('./rutas/cuenta');
+var rutasRecuperar = require('./rutas/recuperar');
 var rutasComprobantes = require('./rutas/comprobantes');
 
 var PUERTO = Number(process.env.PORT || process.env.PUERTO || 3000);
@@ -111,6 +112,7 @@ app.use('/api', function (req, res, next) {
 // Cada archivo de src/rutas/ atiende un grupo de direcciones.
 app.use('/api', rutasPublico);    // catálogos y contacto (sin sesión)
 app.use('/api', rutasAuth);       // registro, inicio y cierre de sesión
+app.use('/api', rutasRecuperar);  // olvidé mi contraseña (sin sesión)
 app.use('/api', rutasArchivos);   // subir y descargar archivos
 app.use('/api', rutasDonante);       // panel del donante
 app.use('/api', rutasCentro);        // panel del centro
@@ -152,3 +154,4 @@ db.query('SELECT 1')
     console.error('No fue posible conectar con PostgreSQL:', err.message);
     process.exit(1);
   });
+
