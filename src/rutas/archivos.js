@@ -16,7 +16,13 @@ var PROPOSITOS = {
   foto_donante:          { rol: 'donante', tipos: Validar.TIPOS_IMAGEN },
   logo_centro:           { rol: 'centro',  tipos: Validar.TIPOS_IMAGEN },
   comprobante_domicilio: { rol: 'centro',  tipos: Validar.TIPOS_DOCUMENTO },
-  identificacion:        { rol: 'centro',  tipos: Validar.TIPOS_DOCUMENTO }
+  identificacion:        { rol: 'centro',  tipos: Validar.TIPOS_DOCUMENTO },
+  // Estos tres se suben primero y después se enlazan: la foto del reporte y el comprobante de la
+  // transferencia quedan "sueltos" hasta que se envía el reporte o la transferencia; la imagen del
+  // centro se agrega directo a su galería.
+  comprobante_transferencia: { rol: 'donante', tipos: Validar.TIPOS_DOCUMENTO },
+  foto_reporte:          { rol: 'centro',  tipos: Validar.TIPOS_IMAGEN },
+  imagen_centro:         { rol: 'centro',  tipos: Validar.TIPOS_IMAGEN }
 };
 
 // Solo letras, números, punto, guion y espacio (así lo exige también la tabla archivos).
@@ -108,8 +114,13 @@ router.post('/archivos', permisos.exigirSesion, limites.limiteArchivos, async fu
     var idNuevo = nuevo.rows[0].id;
 
     // Se guarda a dónde apunta el archivo y se borra el anterior (si había).
-    var anterior;
-    if (cuerpo.proposito === 'foto_donante') {
+    var anterior = { rows: [] };
+    if (cuerpo.proposito === 'comprobante_transferencia' || cuerpo.proposito === 'foto_reporte') {
+      // Archivo suelto: no se enlaza a nada todavía.
+    } else if (cuerpo.proposito === 'imagen_centro') {
+      // El trigger de la base rechaza la imagen número 11.
+      await cliente.query('INSERT INTO centro_imagenes (centro_id, archivo_id) VALUES ($1, $2)', [usuario.id, idNuevo]);
+    } else if (cuerpo.proposito === 'foto_donante') {
       anterior = await cliente.query('SELECT foto_id AS id FROM donantes WHERE usuario_id = $1', [usuario.id]);
       await cliente.query('UPDATE donantes SET foto_id = $1 WHERE usuario_id = $2', [idNuevo, usuario.id]);
     } else if (cuerpo.proposito === 'logo_centro') {
@@ -134,6 +145,9 @@ router.post('/archivos', permisos.exigirSesion, limites.limiteArchivos, async fu
     if (cliente) {
       await cliente.query('ROLLBACK').catch(function () {});
       cliente.release();
+    }
+    if (error.code === 'P0001') {
+      return res.status(400).json({ error: error.message });
     }
     next(error);
   }
@@ -170,6 +184,18 @@ router.get('/archivos/:id', async function (req, res, next) {
         [parseInt(req.params.id, 10)]
       );
       permitido = publico.rows.length > 0;
+    }
+    if (!permitido && req.session.usuario) {
+      // El comprobante de una transferencia lo ve su donante y el centro que la recibe;
+      // las fotos de un mensaje de impacto las ve el donante al que van dirigidas.
+      var relacionado = await db.query(
+        'SELECT 1 FROM transferencias t JOIN cuentas_bancarias b ON b.id = t.cuenta_id ' +
+        'WHERE t.comprobante_id = $1 AND (b.centro_id = $2 OR t.donante_id = $2) ' +
+        'UNION SELECT 1 FROM reporte_fotos f JOIN reportes_impacto r ON r.id = f.reporte_id ' +
+        'JOIN donaciones d ON d.id = r.donacion_id WHERE f.archivo_id = $1 AND d.donante_id = $2 AND NOT r.oculto',
+        [parseInt(req.params.id, 10), req.session.usuario.id]
+      );
+      permitido = relacionado.rows.length > 0;
     }
     if (!permitido) {
       // Se responde 404 (y no 403) para no revelar que el archivo existe.
