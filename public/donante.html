@@ -121,10 +121,10 @@
       <div class="campo"><label for="a-cat">Módulo</label><select id="a-cat"></select></div>
       <div class="campo"><label for="a-tipo">Tipo de artículo</label><select id="a-tipo"></select></div>
       <div class="campo completo" id="w-otro" hidden><label for="a-otro">¿Cuál artículo?</label><input id="a-otro" maxlength="100"></div>
-      <div class="campo"><label for="a-cant">Cantidad</label><input id="a-cant" type="number" min="1" value="1" required></div>
+      <div class="campo"><label for="a-cant">Cantidad</label><input id="a-cant" type="number" min="1" max="999" value="1" required></div>
       <div class="campo"><label for="a-cond">Condición</label><select id="a-cond"><option>Nuevo</option><option>Buen estado</option><option>Usado</option></select></div>
       <div class="campo completo" id="w-cad" hidden><label for="a-cad">Fecha de caducidad</label><input id="a-cad" type="date"></div>
-      <div class="campo completo"><label for="a-nota">Notas (talla, marca, edad…)</label><textarea id="a-nota" style="min-height:80px" maxlength="300"></textarea></div>
+      <div class="campo completo"><label for="a-nota">Notas (talla, marca, edad…)</label><textarea id="a-nota" style="min-height:80px" maxlength="255"></textarea></div>
       <button class="btn completo" type="submit">Guardar artículo</button>
     </form>
   </dialog>
@@ -228,16 +228,17 @@
 
   <dialog id="d-reco">
     <div class="modal-cab"><h3>Enviar recomendación</h3><button type="button" data-cerrar aria-label="Cerrar">&times;</button></div>
-    <form class="modal-cuerpo"><div class="campo"><label for="r-t">Tu recomendación</label><textarea id="r-t" required maxlength="1000"></textarea></div><button class="btn" type="submit" style="width:100%">Enviar</button></form>
+    <form class="modal-cuerpo" id="d-reco-form"><div class="campo"><label for="r-t">Tu recomendación</label><textarea id="r-t" required maxlength="1000"></textarea></div><button class="btn" type="submit" style="width:100%">Enviar</button></form>
   </dialog>
 
   <dialog id="d-error">
     <div class="modal-cab"><h3>Reportar errores</h3><button type="button" data-cerrar aria-label="Cerrar">&times;</button></div>
-    <form class="modal-cuerpo"><div class="campo"><label for="e-t">¿Qué falló?</label><textarea id="e-t" required maxlength="1000"></textarea></div><button class="btn" type="submit" style="width:100%">Enviar reporte</button></form>
+    <form class="modal-cuerpo" id="d-error-form"><div class="campo"><label for="e-t">¿Qué falló?</label><textarea id="e-t" required maxlength="1000"></textarea></div><button class="btn" type="submit" style="width:100%">Enviar reporte</button></form>
   </dialog>
   <script src="js/validaciones.js"></script>
-  <script src="js/horario.js"></script>
+  <script src="js/ayudas.js"></script>
   <script src="js/sesion.js"></script>
+  <script src="js/catalogos.js"></script>
   <script src="js/donante.js"></script>
 
 </body>
