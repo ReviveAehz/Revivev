@@ -443,10 +443,8 @@
         <div class="campo completo"><label for="rc-nombre">Nombre del establecimiento</label><input id="rc-nombre" name="establecimiento" required maxlength="120"></div>
         <div class="campo">
           <label for="rc-tipo">Tipo de centro</label>
-          <select id="rc-tipo" name="tipo" required>
-            <option value="">Selecciona una opción</option>
-            <option>Albergue</option><option>Casa hogar</option><option>Comedor comunitario</option>
-            <option>Asociación civil</option><option>Iglesia o parroquia</option><option>Otro</option>
+          <select id="rc-tipo" name="tipo_id" required>
+            <option value="">Cargando...</option>
           </select>
         </div>
         <div class="campo completo"><label id="rc-horario-l">Horario de recepción</label><input id="rc-horario" name="horario" type="hidden" data-horario></div>
@@ -494,6 +492,8 @@
   </dialog>
   <script src="js/validaciones.js"></script>
   <script src="js/horario.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/catalogos.js"></script>
   <script src="js/index.js"></script>
 
 </body>
