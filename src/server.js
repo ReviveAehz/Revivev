@@ -9,6 +9,12 @@ var AlmacenSesiones = require('./almacen-sesiones');
 var correo = require('./correo');
 var limites = require('./limites');
 var rutasPublico = require('./rutas/publico');
+var rutasAuth = require('./rutas/auth');
+var rutasArchivos = require('./rutas/archivos');
+var rutasDonante = require('./rutas/donante');
+var rutasCentro = require('./rutas/centro');
+var rutasCuenta = require('./rutas/cuenta');
+var rutasComprobantes = require('./rutas/comprobantes');
 
 var PUERTO = Number(process.env.PORT || process.env.PUERTO || 3000);
 var EN_PRODUCCION = process.env.NODE_ENV === 'production';
@@ -103,8 +109,13 @@ app.use('/api', function (req, res, next) {
 
 // ---------- Rutas de la API ----------
 // Cada archivo de src/rutas/ atiende un grupo de direcciones.
-app.use('/api', rutasPublico);   // catálogos (sin sesión)
-// (se agregan en las siguientes etapas: auth, donante, centro, cuenta, archivos, comprobantes)
+app.use('/api', rutasPublico);    // catálogos y contacto (sin sesión)
+app.use('/api', rutasAuth);       // registro, inicio y cierre de sesión
+app.use('/api', rutasArchivos);   // subir y descargar archivos
+app.use('/api', rutasDonante);       // panel del donante
+app.use('/api', rutasCentro);        // panel del centro
+app.use('/api', rutasCuenta);        // contraseña, eliminar cuenta, soporte
+app.use('/api', rutasComprobantes);  // descarga del comprobante en PDF
 
 // Cualquier otra ruta /api no existe.
 app.use('/api', function (req, res) {
