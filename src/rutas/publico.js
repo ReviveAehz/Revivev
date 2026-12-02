@@ -19,6 +19,49 @@ router.get('/catalogos', async function (req, res, next) {
   }
 });
 
+// GET /api/centros -> los centros aprobados con sus datos públicos (para centros.html y para donar).
+router.get('/centros', async function (req, res, next) {
+  try {
+    var centros = await db.query(
+      'SELECT c.usuario_id AS id, c.nombre, t.nombre AS tipo, c.ubicacion, c.horario, c.descripcion, c.logo_id, ' +
+      '(SELECT COUNT(*) FROM cuentas_bancarias b WHERE b.centro_id = c.usuario_id) > 0 AS recibe_dinero ' +
+      "FROM centros c JOIN tipos_centro t ON t.id = c.tipo_id WHERE c.verificacion = 'aprobado' ORDER BY c.nombre"
+    );
+    var ids = [];
+    for (var i = 0; i < centros.rows.length; i++) {
+      ids.push(centros.rows[i].id);
+    }
+    var contactos = await db.query('SELECT centro_id, tipo, valor FROM centro_contactos WHERE centro_id = ANY($1::uuid[])', [ids]);
+    var insumos = await db.query('SELECT centro_id, nombre FROM insumos_urgentes WHERE centro_id = ANY($1::uuid[]) ORDER BY id', [ids]);
+    var imagenes = await db.query('SELECT centro_id, archivo_id FROM centro_imagenes WHERE centro_id = ANY($1::uuid[]) ORDER BY orden, id', [ids]);
+
+    for (var j = 0; j < centros.rows.length; j++) {
+      var centro = centros.rows[j];
+      centro.contactos = {};
+      centro.insumos = [];
+      centro.imagenes = [];
+      for (var a = 0; a < contactos.rows.length; a++) {
+        if (contactos.rows[a].centro_id === centro.id) {
+          centro.contactos[contactos.rows[a].tipo] = contactos.rows[a].valor;
+        }
+      }
+      for (var b = 0; b < insumos.rows.length; b++) {
+        if (insumos.rows[b].centro_id === centro.id) {
+          centro.insumos.push(insumos.rows[b].nombre);
+        }
+      }
+      for (var d = 0; d < imagenes.rows.length; d++) {
+        if (imagenes.rows[d].centro_id === centro.id) {
+          centro.imagenes.push(imagenes.rows[d].archivo_id);
+        }
+      }
+    }
+    res.json({ centros: centros.rows });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // POST /api/contacto -> guarda el mensaje del formulario de contacto de la página.
 router.post('/contacto', limites.limiteContacto, async function (req, res, next) {
   var revision = cuentas.revisarContacto(req.body);
