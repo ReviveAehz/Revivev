@@ -33,7 +33,7 @@ drop type if exists rol_usuario, verificacion_centro, condicion_articulo, estado
 drop function if exists palabras(text), hoy_mx(), clabe_valida(text), validar_maximo(), validar_fechas(),
   exigir_caducidad(), validar_transicion_estado(), validar_articulo_donacion(), fecha_entrega_real(),
   registrar_en_bandeja(), validar_aprobacion(), bloquear_borrado_con_entregas() cascade;
-drop sequence if exists seq_referencia cascade;
+drop sequence if exists seq_referencia, seq_folio cascade;
 
 -- ---------- TIPOS FIJOS ----------
 -- Un "tipo enum" es una lista de valores permitidos: la base no acepta nada fuera de la lista.
@@ -316,6 +316,9 @@ create table mensajes_contacto (                      -- formulario de contacto 
 -- ---------- COMPROBANTES DE DONACIÓN (PDF) ----------
 -- Se crea cuando un centro CONFIRMA una donación. El PDF no se guarda como archivo:
 -- se vuelve a generar con los datos de las tablas cada vez que alguien lo descarga.
+-- Número consecutivo de los folios: REV-AAAA-000001, REV-AAAA-000002, ...
+create sequence seq_folio;
+
 create table comprobantes (
   id             bigint generated always as identity primary key,
   donacion_id    bigint not null unique references donaciones(id) on delete cascade,

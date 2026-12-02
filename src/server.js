@@ -4,9 +4,9 @@ var path = require('path');
 var express = require('express');
 var session = require('express-session');
 
-var db = require('./rutas/db');
-var AlmacenSesiones = require('./rutas/almacen-sesiones');
-var correo = require('./rutas/correo');
+var db = require('./db');
+var AlmacenSesiones = require('./almacen-sesiones');
+var correo = require('./correo');
 var limites = require('./limites');
 var rutasPublico = require('./rutas/publico');
 

@@ -22,8 +22,6 @@ begin
   insert into resultados (prueba, esperado, obtenido, ok) values (nombre, esperado, obtenido, obtenido = esperado);
 end $$;
 
--- hash de bcrypt de ejemplo (60 caracteres)
-\set hash '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ01234'
 
 -- ---------- cuentas ----------
 select pg_temp.probar('usuario con gmail y hash bcrypt', $q$insert into usuarios (id, correo, contrasena_hash, rol) values ('00000000-0000-0000-0000-000000000001', 'donante1@gmail.com', '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ01234', 'donante')$q$, 'aceptada');
